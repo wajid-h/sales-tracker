@@ -89,7 +89,9 @@
       color: var(--accent);
       border-bottom: 2px solid var(--accent);
     }
-
+    .p-error{
+      color: #ff165c;
+    }
     form { display: flex; flex-direction: column; gap: .75rem; }
 
     input {
@@ -154,15 +156,17 @@
       <div class="tab" id="signupTab">Sign Up</div>
     </div>
 
-    <form id="loginForm">
-      <input type="email" placeholder="Email" required>
-      <input type="password" placeholder="Password" required>
+    <form id="loginForm" method="post" action="/onboard"> {% csrf_token %}
+      <input type="hidden" value="login"  name="is_login"> 
+      <input name="login_email"  type="email" placeholder="Email" required>
+      <input name="login_password" type="password" placeholder="Password" required>
       <button type="submit" class="submit-btn">Login</button>
       <div class="divider">or</div>
       <button type="button" class="social-btn"><i data-lucide="mail"></i> Continue with Google</button>
     </form>
 
-    <form id="signupForm" style="display: none;">
+    <form id="signupForm" style="display: none;"> {% csrf_token %}
+      <input type="hidden" value="signup"  name="is_signup"> 
       <input type="text" placeholder="Full Name" required>
       <input type="email" placeholder="Email" required>
       <input type="password" placeholder="Password" required>
@@ -171,6 +175,11 @@
       <div class="divider">or</div>
       <button type="button" class="social-btn"><i data-lucide="mail"></i> Sign Up with Google</button>
     </form>
+    {% for message in messages %}
+
+    <p>{{message}}</p>
+
+    {% endfor %}
   </div>
 
   <script>
